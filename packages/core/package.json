@@ -1,0 +1,30 @@
+{
+  "name": "@codeatlas/core",
+  "version": "0.1.0",
+  "description": "Static dependency analysis, graph metrics, multi-LLM enrichment, and exporters for CodeAtlas",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "ignore": "^7.0.3",
+    "typescript": "^5.8.0",
+    "zod": "^3.24.2"
+  }
+}

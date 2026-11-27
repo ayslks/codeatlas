@@ -1,0 +1,26 @@
+{
+  "name": "codeatlas-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first interactive codebase architecture atlas and progressive source code tour generator",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @codeatlas/core && npm run build -w @codeatlas/viewer && npm run build -w codeatlas",
+    "typecheck": "npm run build -w @codeatlas/core && npm run typecheck -w @codeatlas/viewer && npm run typecheck -w codeatlas",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:viewer": "npm run dev -w @codeatlas/viewer",
+    "dogfood": "node packages/cli/dist/index.js analyze . --no-ai --out .codeatlas-demo --format html,md,json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
